@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply to UTG Agency | 2026 Roster</title>
+<meta name="description" content="UTG Agency is opening a limited number of roster spots for 2026. Apply as a brand ambassador, model, or creator before the window closes." />
+
+<!-- ============================================================
+     EDIT POINTS
+     1. Logo: keep UTG_AGENCY_OFFICIAL_LOGO_WHITE_.png in the same
+        folder as this file (already referenced below).
+     2. Form embed: paste your Tally / NoteForms form where marked
+        <!-- FORM EMBED GOES HERE -->. On that form add a HIDDEN field
+        mapped to the Notion "Source" property, fixed value:
+        Campaign Application
+     3. Countdown: set WINDOW_CLOSE in the script at the bottom.
+     4. Contact: update email + socials in the footer.
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --black:#0A0A0A;
+  --white:#FAFAF8;
+  --muted:#8C8C8C;
+  --line:rgba(250,250,248,.16);
+  --line-dark:rgba(10,10,10,.16);
+  --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);
+  font-family:"Inter",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+a{color:inherit}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* grain overlay */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:26px;height:26px;border:1px solid var(--white);border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:transform .12s ease,opacity .2s;mix-blend-mode:difference}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.7);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand img{height:30px;display:block}
+.nav-cta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+  border:1px solid var(--line);padding:11px 20px;border-radius:999px;transition:.25s}
+.nav-cta:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+
+/* hero */
+.hero{position:relative;z-index:2;padding:90px 0 70px;min-height:88vh;display:flex;align-items:center}
+.hero h1{font-family:"Playfair Display",serif;font-weight:800;
+  font-size:clamp(58px,12vw,168px);line-height:.92;letter-spacing:-.02em;margin:26px 0 0}
+.hero h1 em{font-style:italic;font-weight:500}
+.hero .lede{font-size:clamp(17px,2vw,22px);color:#CFCFCB;max-width:50ch;margin:30px 0 0;line-height:1.5}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.15s}.d3{transition-delay:.25s}.d4{transition-delay:.35s}
+
+.credential{display:inline-flex;align-items:center;flex-wrap:wrap;margin:34px 0 0;border:1px solid var(--line);border-radius:4px}
+.credential .status{display:flex;align-items:center;gap:11px;padding:14px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.credential .dot{width:8px;height:8px;border-radius:50%;background:var(--white);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(250,250,248,.5)}70%{box-shadow:0 0 0 9px rgba(250,250,248,0)}100%{box-shadow:0 0 0 0 rgba(250,250,248,0)}}
+.credential .count{border-left:1px solid var(--line);padding:14px 20px;font-size:13px;letter-spacing:.05em;white-space:nowrap}
+.credential .count b{font-weight:600}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  padding:17px 32px;border-radius:999px;transition:.22s;border:1px solid var(--white)}
+.btn-solid{background:var(--white);color:var(--black);font-weight:600}
+.btn-solid:hover{background:transparent;color:var(--white)}
+.btn-out{background:transparent;color:var(--white);border-color:var(--line)}
+.btn-out:hover{border-color:var(--white)}
+
+/* marquee */
+.marquee{position:relative;z-index:2;background:var(--white);color:var(--black);overflow:hidden;
+  border-top:1px solid var(--white);border-bottom:1px solid var(--white);padding:20px 0}
+.marquee .track{display:flex;white-space:nowrap;width:max-content;animation:scroll 28s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:"Playfair Display",serif;font-weight:800;font-style:italic;
+  font-size:clamp(30px,5vw,58px);padding:0 .35em;letter-spacing:-.01em}
+.marquee .star{font-style:normal;font-weight:400}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative;z-index:2;padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head .idx{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--muted)}
+.sec-head h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(32px,5vw,60px);
+  letter-spacing:-.02em;margin:0;line-height:1}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.track-card{background:var(--black);padding:40px 32px;min-height:300px;display:flex;flex-direction:column;transition:.3s}
+.track-card:hover{background:#121212}
+.track-card.lead{background:var(--white);color:var(--black)}
+.track-card.lead:hover{background:#fff}
+.track-card .no{font-family:"Playfair Display",serif;font-size:40px;font-weight:700;line-height:1}
+.track-card .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:auto;color:var(--muted)}
+.track-card.lead .tag{color:#555}
+.track-card h3{font-family:"Playfair Display",serif;font-weight:700;font-size:30px;margin:18px 0 12px;letter-spacing:-.01em}
+.track-card p{font-size:15.5px;line-height:1.55;color:#B8B8B6;margin:0 0 22px}
+.track-card.lead p{color:#3a3a3a}
+
+/* process — inverted white section */
+.invert{background:var(--white);color:var(--black);border-top:1px solid var(--white)}
+.invert .sec-head h2,.invert .sec-head .idx{color:var(--black)}
+.invert .sec-head .idx{color:#777}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.step{border-top:2px solid var(--black);padding-top:20px}
+.step .n{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:#777}
+.step h4{font-family:"Playfair Display",serif;font-weight:700;font-size:23px;margin:12px 0 8px}
+.step p{font-size:15px;color:#444;margin:0;line-height:1.55}
+
+/* form */
+.form-intro{max-width:58ch;font-size:18px;color:#CFCFCB}
+.embed-slot{margin-top:40px;border:1px solid var(--line);border-radius:6px;min-height:460px;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:48px;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 14px,transparent 14px 28px)}
+.embed-slot .inner{max-width:44ch}
+.embed-slot .pin{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--white);display:block;margin-bottom:14px}
+.embed-slot p{color:var(--muted);font-size:14.5px;margin:0}
+.form-panel{margin-top:40px;background:#ffffff;border-radius:6px;padding:24px;overflow:hidden}
+.form-panel iframe{display:block;width:100%;border:0}
+@media(max-width:600px){.form-panel{padding:16px 12px}}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+.note b{color:var(--white);font-weight:600}
+
+/* footer */
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:64px 0 72px}
+.foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-end}
+.foot-grid img{height:46px}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.foot-links a{color:var(--muted);text-decoration:none;transition:.2s}
+.foot-links a:hover{color:var(--white)}
+.fine{color:var(--muted);font-size:12.5px;margin-top:30px;max-width:62ch;letter-spacing:.02em}
+
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.cursor{display:none}}
+
+@media (max-width:860px){
+  .tracks{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media (max-width:540px){
+  .steps{grid-template-columns:1fr}
+  .hero{min-height:auto;padding:60px 0 50px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="UTG_AGENCY_OFFICIAL_LOGO_WHITE_.png" alt="UTG Agency" /></a>
+    <a class="nav-cta" href="#apply">Apply</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal in">UTG Agency — Orlando — Applications Open</div>
+    <h1 class="serif reveal in d1">This is your <em>window.</em></h1>
+    <p class="lede reveal in d2">UTG is opening a limited number of roster spots for 2026, across brand ambassadors, models, and creators. When the window closes, the first wave of bookings goes to the people already in.</p>
+    <div class="credential reveal in d3" role="status" aria-live="polite">
+      <span class="status"><span class="dot" aria-hidden="true"></span>Applications open</span>
+      <span class="count">Closes in <b id="cd">— — —</b></span>
+    </div>
+    <div class="cta-row reveal in d4">
+      <a class="btn btn-solid" href="#apply">Start your application</a>
+      <a class="btn btn-out" href="#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Applications Open<span class="star"> ✦ </span></span><span>2026 Roster<span class="star"> ✦ </span></span><span>Brand Ambassadors<span class="star"> ✦ </span></span><span>Models<span class="star"> ✦ </span></span><span>Creators<span class="star"> ✦ </span></span>
+    <span>Applications Open<span class="star"> ✦ </span></span><span>2026 Roster<span class="star"> ✦ </span></span><span>Brand Ambassadors<span class="star"> ✦ </span></span><span>Models<span class="star"> ✦ </span></span><span>Creators<span class="star"> ✦ </span></span>
+  </div>
+</div>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">i.</span><h2 class="serif">Three ways in.</h2></div>
+    <div class="tracks reveal">
+      <div class="track-card lead">
+        <div class="no serif">01</div>
+        <h3>Brand Ambassador</h3>
+        <p>In-person promo and event staffing across Orlando activations, launches, and nightlife. Reliable, presentable, ready to represent. This is where the steady work is.</p>
+        <div class="tag">Priority track</div>
+      </div>
+      <div class="track-card">
+        <div class="no serif">02</div>
+        <h3>Model</h3>
+        <p>Promotional, commercial, runway, print, and e-commerce work. Bring your measurements and your range.</p>
+        <div class="tag">Track</div>
+      </div>
+      <div class="track-card">
+        <div class="no serif">03</div>
+        <h3>Creator</h3>
+        <p>Influencers and content creators across Instagram, TikTok, and YouTube. Share your handles, reach, and rates.</p>
+        <div class="tag">Track</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="invert">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx serif">ii.</span><h2 class="serif">From application to booked.</h2></div>
+    <div class="steps reveal">
+      <div class="step"><div class="n serif">Step one</div><h4>Apply</h4><p>Tell us who you are, what you do, and how to reach you. A few minutes, that's it.</p></div>
+      <div class="step"><div class="n serif">Step two</div><h4>Screening</h4><p>A quick call or intro video so we know you're reliable and ready for clients.</p></div>
+      <div class="step"><div class="n serif">Step three</div><h4>UTG Onboarding</h4><p>A short training on how we run activations, so every UTG name is bookable from day one.</p></div>
+      <div class="step"><div class="n serif">Step four</div><h4>Active &amp; booked</h4><p>You go live on the roster and we start putting you in front of brands.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx serif">iii.</span><h2 class="serif">Start your application.</h2></div>
+    <p class="form-intro reveal">One form, all three tracks. Be accurate and be honest about your availability. We sign for reliability first.</p>
+
+    <!-- ============ FORM EMBED GOES HERE ============
+         Paste your Tally or NoteForms embed in place of .embed-slot below.
+         On the form, add a HIDDEN field mapped to the Notion "Source"
+         property, fixed value:  Campaign Application
+         Example (Tally):
+         <iframe data-tally-src="https://tally.so/embed/XXXXX?Source=Campaign%20Application"
+                 loading="lazy" width="100%" height="900" frameborder="0" title="UTG Application"></iframe>
+         <script src="https://tally.so/widgets/embed.js"></script>
+    ============================================================= -->
+    <div class="form-panel reveal">
+      <iframe data-tally-src="https://tally.so/embed/eqy7Ml?alignLeft=1&hideTitle=1&dynamicHeight=1&Source=Campaign%20Application" loading="lazy" width="100%" height="1858" frameborder="0" marginheight="0" marginwidth="0" title="Apply to UTG Agency"></iframe>
+    </div>
+    <p class="note reveal"><b>Missed the window?</b> We still sign qualified talent year-round. Apply anyway and we'll keep you on file for the next round.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="UTG_AGENCY_OFFICIAL_LOGO_WHITE_.png" alt="UTG Agency" />
+        <div class="eyebrow" style="margin-top:16px">Talent · Influencer · Promotional staffing · Orlando, FL</div>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:hello@utgagency.com">Email</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#apply">Apply</a>
+      </div>
+    </div>
+    <p class="fine">UTG Agency connects brands with vetted talent and promotional staff. Applying does not guarantee placement. You must be 18 or older to apply.</p>
+  </div>
+</footer>
+
+<script>
+  // ====== SET YOUR WINDOW CLOSE DATE/TIME HERE ======
+  const WINDOW_CLOSE = new Date("2026-07-11T23:59:00");
+  const el = document.getElementById("cd");
+  function tick(){
+    const now=new Date(); let diff=Math.floor((WINDOW_CLOSE-now)/1000);
+    if(diff<=0){el.textContent="Closed";const s=document.querySelector(".status");if(s)s.lastChild.textContent="Window closed";return;}
+    const d=Math.floor(diff/86400);diff-=d*86400;const h=Math.floor(diff/3600);diff-=h*3600;const m=Math.floor(diff/60);
+    el.textContent=d+"d "+h+"h "+m+"m";
+  }
+  tick(); setInterval(tick,30000);
+
+  // scroll reveal
+  const reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!reduce){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.14});
+    document.querySelectorAll(".reveal:not(.in)").forEach(n=>io.observe(n));
+
+    // cursor
+    const c=document.getElementById("cursor"); let x=0,y=0,cx=0,cy=0;
+    window.addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY});
+    (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.left=cx+"px";c.style.top=cy+"px";requestAnimationFrame(loop)})();
+    document.querySelectorAll("a,.btn,.track-card").forEach(t=>{
+      t.addEventListener("mouseenter",()=>c.style.transform="translate(-50%,-50%) scale(1.9)");
+      t.addEventListener("mouseleave",()=>c.style.transform="translate(-50%,-50%) scale(1)");
+    });
+  }
+</script>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+</body>
+</html>
